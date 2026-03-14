@@ -58,18 +58,13 @@ const Index = () => {
   );
 };
 
-const AutoOpen = ({ onOpen, delay }: { onOpen: () => void; delay: number }) => {
-  const [fired, setFired] = useState(false);
+import { useEffect } from "react";
 
-  useState(() => {
-    const id = setTimeout(() => {
-      if (!fired) {
-        setFired(true);
-        onOpen();
-      }
-    }, delay);
+const AutoOpen = ({ onOpen, delay }: { onOpen: () => void; delay: number }) => {
+  useEffect(() => {
+    const id = setTimeout(onOpen, delay);
     return () => clearTimeout(id);
-  });
+  }, [onOpen, delay]);
 
   return null;
 };
