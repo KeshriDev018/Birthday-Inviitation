@@ -5,7 +5,7 @@ import GoldDivider from "./GoldDivider";
 
 const TARGET_DATE = new Date("2026-03-28T20:00:00+05:30").getTime();
 
-const quint = [0.22, 1, 0.36, 1];
+import { quint } from "@/lib/animation";
 
 const CountdownSection = () => {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });

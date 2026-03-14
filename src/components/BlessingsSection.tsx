@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import GoldDivider from "./GoldDivider";
 
-const quint = [0.22, 1, 0.36, 1];
+import { quint } from "@/lib/animation";
 
 interface Blessing {
   name: string;

@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import GoldDivider from "./GoldDivider";
 import { Calendar, Clock, MapPin } from "lucide-react";
 
-const quint = [0.22, 1, 0.36, 1];
+import { quint } from "@/lib/animation";
 
 const InvitationCard = () => {
   return (

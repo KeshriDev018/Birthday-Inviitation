@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import GoldDivider from "./GoldDivider";
 
-const quint = [0.22, 1, 0.36, 1];
+import { quint } from "@/lib/animation";
 
 const FamilySection = () => {
   return (

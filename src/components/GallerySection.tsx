@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import babyPortrait from "@/assets/baby-portrait.jpg";
 import GoldDivider from "./GoldDivider";
 
-const quint = [0.22, 1, 0.36, 1];
+import { quint } from "@/lib/animation";
 
 // Using the same placeholder for all; user will replace with real photos
 const galleryImages = Array.from({ length: 6 }, (_, i) => ({

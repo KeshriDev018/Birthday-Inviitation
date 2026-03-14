@@ -1,11 +1,10 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { curtainEase } from "@/lib/animation";
 
 interface RoyalCurtainProps {
   isOpen: boolean;
   onComplete: () => void;
 }
-
-const curtainEase = [0.45, 0, 0.55, 1] as const;
 
 const RoyalCurtain = ({ isOpen, onComplete }: RoyalCurtainProps) => {
   return (
@@ -24,7 +23,7 @@ const RoyalCurtain = ({ isOpen, onComplete }: RoyalCurtainProps) => {
               boxShadow: "inset -20px 0 60px rgba(0,0,0,0.5)",
             }}
             initial={{ x: 0 }}
-            exit={{ x: "-100%", transition: { duration: 2, ease: curtainEase as unknown as number[] } }}
+            exit={{ x: "-100%", transition: { duration: 2, ease: curtainEase } }}
           >
             <div className="absolute inset-0 opacity-10"
               style={{
@@ -32,9 +31,7 @@ const RoyalCurtain = ({ isOpen, onComplete }: RoyalCurtainProps) => {
               }}
             />
             <div className="absolute right-0 top-0 h-full w-8"
-              style={{
-                background: "linear-gradient(90deg, transparent, rgba(184,134,11,0.15))",
-              }}
+              style={{ background: "linear-gradient(90deg, transparent, rgba(184,134,11,0.15))" }}
             />
           </motion.div>
 
@@ -46,7 +43,7 @@ const RoyalCurtain = ({ isOpen, onComplete }: RoyalCurtainProps) => {
               boxShadow: "inset 20px 0 60px rgba(0,0,0,0.5)",
             }}
             initial={{ x: 0 }}
-            exit={{ x: "100%", transition: { duration: 2, ease: curtainEase as unknown as number[] } }}
+            exit={{ x: "100%", transition: { duration: 2, ease: curtainEase } }}
           >
             <div className="absolute inset-0 opacity-10"
               style={{
@@ -54,9 +51,7 @@ const RoyalCurtain = ({ isOpen, onComplete }: RoyalCurtainProps) => {
               }}
             />
             <div className="absolute left-0 top-0 h-full w-8"
-              style={{
-                background: "linear-gradient(270deg, transparent, rgba(184,134,11,0.15))",
-              }}
+              style={{ background: "linear-gradient(270deg, transparent, rgba(184,134,11,0.15))" }}
             />
           </motion.div>
 

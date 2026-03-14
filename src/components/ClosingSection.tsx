@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import GoldDivider from "./GoldDivider";
 import SparkleParticles from "./SparkleParticles";
 
-const quint = [0.22, 1, 0.36, 1];
+import { quint } from "@/lib/animation";
 
 const ClosingSection = () => {
   return (

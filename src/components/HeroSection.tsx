@@ -4,8 +4,7 @@ import babyPortrait from "@/assets/baby-portrait.jpg";
 import goldFrame from "@/assets/gold-frame.png";
 import GoldDivider from "./GoldDivider";
 import SparkleParticles from "./SparkleParticles";
-
-const quint = [0.22, 1, 0.36, 1];
+import { quint } from "@/lib/animation";
 
 interface HeroSectionProps {
   onEnter: () => void;

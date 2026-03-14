@@ -18,7 +18,7 @@ const months = [
   { month: 12, caption: "The magical first year complete." },
 ];
 
-const quint = [0.22, 1, 0.36, 1];
+import { quint } from "@/lib/animation";
 
 const TimelineSection = () => {
   return (
