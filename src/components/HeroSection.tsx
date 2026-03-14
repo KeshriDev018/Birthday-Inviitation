@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
 import heroBg from "@/assets/hero-bg.jpg";
-import babyPortrait from "@/assets/baby-portrait.jpg";
+import babyPortrait from "@/assets/profile2.jpeg";
 import goldFrame from "@/assets/gold-frame.png";
 import GoldDivider from "./GoldDivider";
 import SparkleParticles from "./SparkleParticles";
+import Balloons from "./Balloons";
 import { quint } from "@/lib/animation";
+import profile from "../assets/profile.png";
 
 interface HeroSectionProps {
   onEnter: () => void;
@@ -15,10 +17,15 @@ const HeroSection = ({ onEnter }: HeroSectionProps) => {
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0">
-        <img src={heroBg} alt="" className="w-full h-full object-cover opacity-40" />
+        <img
+          src={heroBg}
+          alt=""
+          className="w-full h-full object-cover opacity-40"
+        />
         <div className="absolute inset-0 royal-bg opacity-80" />
       </div>
 
+      <Balloons />
       <SparkleParticles count={30} />
 
       <motion.div
@@ -62,18 +69,23 @@ const HeroSection = ({ onEnter }: HeroSectionProps) => {
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1.8, duration: 1.5, ease: quint }}
+          style={{
+            animation: "float 6s ease-in-out infinite",
+          }}
         >
-          <div className="relative w-56 h-56 md:w-72 md:h-72">
+          <div className="relative w-64 h-64 md:w-80 md:h-80">
             <img
               src={goldFrame}
               alt=""
-              className="absolute inset-[-30%] w-[160%] h-[160%] object-contain z-10 pointer-events-none"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] max-w-none object-contain z-10 pointer-events-none"
             />
-            <img
-              src={babyPortrait}
-              alt="Princess Anvi Keshri"
-              className="w-full h-full object-cover rounded-sm"
-            />
+            <div className="w-full h-full overflow-hidden rounded-sm">
+              <img
+                src={profile}
+                alt="Princess Anvi Keshri"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
         </motion.div>
 
@@ -84,8 +96,8 @@ const HeroSection = ({ onEnter }: HeroSectionProps) => {
           animate={{ opacity: 1 }}
           transition={{ delay: 2.2, duration: 1 }}
         >
-          A year ago, our lives were blessed with the arrival of our little princess.
-          Today we celebrate the magical journey of her first year.
+          A year ago, our lives were blessed with the arrival of our little
+          princess. Today we celebrate the magical journey of her first year.
         </motion.p>
 
         <motion.button

@@ -8,7 +8,12 @@ const TARGET_DATE = new Date("2026-03-28T20:00:00+05:30").getTime();
 import { quint } from "@/lib/animation";
 
 const CountdownSection = () => {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
 
   useEffect(() => {
     const tick = () => {
@@ -33,7 +38,10 @@ const CountdownSection = () => {
   ];
 
   return (
-    <section className="relative py-20 md:py-32 overflow-hidden" style={{ background: "#1a1425" }}>
+    <section
+      className="relative py-20 md:py-32 overflow-hidden"
+      style={{ background: "#1a1425" }}
+    >
       <SparkleParticles count={40} />
       <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
         <motion.h2
@@ -64,14 +72,23 @@ const CountdownSection = () => {
                 style={{
                   border: "1px solid rgba(184,134,11,0.3)",
                   background: "rgba(184,134,11,0.05)",
+                  overflow: "hidden",
                 }}
               >
-                <span
+                <motion.span
+                  key={u.value}
                   className="font-heading text-2xl md:text-4xl"
-                  style={{ color: "#FCF6BA", fontVariantNumeric: "tabular-nums" }}
+                  style={{
+                    color: "#FCF6BA",
+                    fontVariantNumeric: "tabular-nums",
+                  }}
+                  initial={{ y: "100%" }}
+                  animate={{ y: "0%" }}
+                  exit={{ y: "-100%" }}
+                  transition={{ ease: "easeOut", duration: 0.4 }}
                 >
                   {String(u.value).padStart(2, "0")}
-                </span>
+                </motion.span>
               </div>
               <span
                 className="font-heading text-[9px] md:text-[10px] tracking-[0.3em] uppercase"

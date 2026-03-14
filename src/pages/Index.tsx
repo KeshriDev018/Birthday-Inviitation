@@ -5,7 +5,6 @@ import TimelineSection from "@/components/TimelineSection";
 import FamilySection from "@/components/FamilySection";
 import InvitationCard from "@/components/InvitationCard";
 import CountdownSection from "@/components/CountdownSection";
-import GallerySection from "@/components/GallerySection";
 import BlessingsSection from "@/components/BlessingsSection";
 import ClosingSection from "@/components/ClosingSection";
 
@@ -39,9 +38,7 @@ const Index = () => {
       )}
 
       {/* Auto-open after delay */}
-      {!curtainOpen && (
-        <AutoOpen onOpen={handleCurtainOpen} delay={4000} />
-      )}
+      {!curtainOpen && <AutoOpen onOpen={handleCurtainOpen} delay={4000} />}
 
       <HeroSection onEnter={handleEnter} />
 
@@ -50,7 +47,6 @@ const Index = () => {
         <FamilySection />
         <InvitationCard />
         <CountdownSection />
-        <GallerySection />
         <BlessingsSection />
         <ClosingSection />
       </div>

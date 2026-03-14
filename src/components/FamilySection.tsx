@@ -5,7 +5,12 @@ import { quint } from "@/lib/animation";
 
 const FamilySection = () => {
   return (
-    <section className="relative py-20 md:py-32 overflow-hidden" style={{ background: "radial-gradient(circle at 50% 50%, #FFFBF2, #F0EBD8)" }}>
+    <section
+      className="relative py-20 md:py-32 overflow-hidden"
+      style={{
+        background: "radial-gradient(circle at 50% 50%, #FFFBF2, #F0EBD8)",
+      }}
+    >
       <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -36,6 +41,10 @@ const FamilySection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.9, ease: quint, delay: i * 0.2 }}
+              whileHover={{
+                scale: 1.05,
+                boxShadow: "var(--shadow-card-hover)",
+              }}
             >
               <p className="font-heading text-xs tracking-[0.3em] uppercase text-muted-foreground mb-2">
                 {parent.role}
@@ -55,8 +64,9 @@ const FamilySection = () => {
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.4 }}
         >
-          "Our hearts grew fuller the day our little princess came into our lives.
-          Every smile, every giggle, every tiny step has made this year unforgettable."
+          "Our hearts grew fuller the day our little princess came into our
+          lives. Every smile, every giggle, every tiny step has made this year
+          unforgettable."
         </motion.p>
       </div>
     </section>

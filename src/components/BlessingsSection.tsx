@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import GoldDivider from "./GoldDivider";
 
@@ -11,7 +11,11 @@ interface Blessing {
 
 const BlessingsSection = () => {
   const [blessings, setBlessings] = useState<Blessing[]>([
-    { name: "Royal Court", message: "May Princess Anvi be blessed with joy, health, and endless love throughout her life." },
+    {
+      name: "Royal Court",
+      message:
+        "May Princess Anvi be blessed with joy, health, and endless love throughout her life.",
+    },
   ]);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
@@ -20,7 +24,10 @@ const BlessingsSection = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !message.trim()) return;
-    setBlessings((prev) => [{ name: name.trim(), message: message.trim() }, ...prev]);
+    setBlessings((prev) => [
+      { name: name.trim(), message: message.trim() },
+      ...prev,
+    ]);
     setName("");
     setMessage("");
     setShowBurst(true);
@@ -28,7 +35,12 @@ const BlessingsSection = () => {
   };
 
   return (
-    <section className="relative py-20 md:py-32 overflow-hidden" style={{ background: "radial-gradient(circle at 50% 50%, #FFFBF2, #F0EBD8)" }}>
+    <section
+      className="relative py-20 md:py-32 overflow-hidden"
+      style={{
+        background: "radial-gradient(circle at 50% 50%, #FFFBF2, #F0EBD8)",
+      }}
+    >
       <div className="relative z-10 max-w-3xl mx-auto px-6">
         <motion.div
           className="text-center mb-12"
@@ -93,27 +105,31 @@ const BlessingsSection = () => {
 
         {/* Blessing cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {blessings.map((b, i) => (
-            <motion.div
-              key={`${b.name}-${i}`}
-              className="p-6 rounded-sm"
-              style={{
-                border: "1px solid hsl(43 74% 49% / 0.2)",
-                background: "hsl(40 33% 97% / 0.7)",
-                boxShadow: "var(--shadow-card)",
-              }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1, duration: 0.6, ease: quint }}
-            >
-              <p className="font-body text-sm text-muted-foreground italic leading-relaxed mb-3">
-                "{b.message}"
-              </p>
-              <p className="font-heading text-xs tracking-[0.2em] uppercase text-gold-mid">
-                — {b.name}
-              </p>
-            </motion.div>
-          ))}
+          <AnimatePresence initial={false}>
+            {blessings.map((b, i) => (
+              <motion.div
+                key={`${b.name}-${i}`}
+                className="p-6 rounded-sm"
+                style={{
+                  border: "1px solid hsl(43 74% 49% / 0.2)",
+                  background: "hsl(40 33% 97% / 0.7)",
+                  boxShadow: "var(--shadow-card-sm)",
+                }}
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.6, ease: quint }}
+                whileHover={{ y: -4, boxShadow: "var(--shadow-card)" }}
+              >
+                <p className="font-body text-sm text-muted-foreground italic leading-relaxed mb-4">
+                  "{b.message}"
+                </p>
+                <p className="font-heading text-xs tracking-[0.2em] uppercase text-gold-dark text-right">
+                  - {b.name}
+                </p>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       </div>
     </section>
