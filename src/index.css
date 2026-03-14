@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -48,9 +48,9 @@
     --shadow-royal: 0 20px 50px -12px rgba(184, 134, 11, 0.15);
     --shadow-card: 0 10px 40px -8px rgba(184, 134, 11, 0.12);
 
-    --font-display: 'Pinyon Script', cursive;
-    --font-heading: 'Cinzel', serif;
-    --font-body: 'Lora', serif;
+    --font-display: "Pinyon Script", cursive;
+    --font-heading: "Cinzel", serif;
+    --font-body: "Lora", serif;
   }
 }
 
@@ -62,7 +62,12 @@
     @apply bg-background text-foreground;
     font-family: var(--font-body);
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-heading);
   }
 }
@@ -80,19 +85,28 @@
 
   .gold-gradient-text {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(to bottom, hsl(var(--gold-dark)), hsl(var(--gold-light)));
+    background-image: linear-gradient(
+      to bottom,
+      hsl(var(--gold-dark)),
+      hsl(var(--gold-light))
+    );
   }
 
   .gold-gradient-bg {
-    background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728);
+    background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728);
   }
 
   .gold-gradient-border {
-    border-image: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728) 1;
+    border-image: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728) 1;
   }
 
   .royal-bg {
-    background: radial-gradient(circle at 50% 30%, #FFFBF2 0%, #F3EFE0 60%, #EDE6D6 100%);
+    background: radial-gradient(
+      circle at 50% 30%,
+      #fffbf2 0%,
+      #f3efe0 60%,
+      #ede6d6 100%
+    );
   }
 
   .btn-royal {
@@ -102,7 +116,7 @@
     background: transparent;
   }
   .btn-royal:hover {
-    background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728);
+    background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728);
     color: hsl(var(--foreground));
     box-shadow: var(--shadow-royal);
   }
@@ -133,23 +147,70 @@
 
   .timeline-line {
     width: 1px;
-    background: linear-gradient(to bottom, transparent, hsl(var(--gold-mid)), transparent);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      hsl(var(--gold-mid)),
+      transparent
+    );
   }
 }
 
 @keyframes sparkle-float {
-  0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
-  50% { opacity: 1; transform: translateY(-20px) scale(1); }
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1);
+  }
 }
 
 @keyframes twinkle {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 6px rgba(252, 246, 186, 0.35));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 14px rgba(252, 246, 186, 0.65));
+  }
+}
+
+.drop-shadow-gold {
+  filter: drop-shadow(0 0 10px rgba(252, 246, 186, 0.35));
 }
 
 .animate-twinkle {
